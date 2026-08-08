@@ -1,0 +1,20 @@
+<view class="page">
+  <view class="hero">
+    <view class="brand">TETRIS</view>
+    <view class="title">俄罗斯方块</view>
+    <view class="desc">经典玩法 · 本地最高分记录</view>
+  </view>
+
+  <view class="panel">
+    <view class="score-row">
+      <text class="label">最高分</text>
+      <text class="value">{{highScore}}</text>
+    </view>
+  </view>
+
+  <button class="start-btn" bindtap="startGame">开始游戏</button>
+
+  <view class="tips">
+    <text>左移 / 右移 / 旋转 / 下落 / 硬降 / 暂存</text>
+  </view>
+</view>

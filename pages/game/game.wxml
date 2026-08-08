@@ -1,0 +1,95 @@
+<view class="page">
+  <view class="top-bar">
+    <view class="stat">
+      <text class="stat-label">分数</text>
+      <text class="stat-value">{{score}}</text>
+    </view>
+    <view class="stat">
+      <text class="stat-label">消除</text>
+      <text class="stat-value">{{lines}}</text>
+    </view>
+    <view class="stat">
+      <text class="stat-label">等级</text>
+      <text class="stat-value">{{level}}</text>
+    </view>
+  </view>
+
+  <view class="main">
+    <view class="side">
+      <view class="mini-box">
+        <text class="mini-title">暂存</text>
+        <view class="mini-grid">
+          <view wx:for="{{holdCells}}" wx:for-item="row" wx:for-index="ri" wx:key="ri" class="mini-row">
+            <view
+              wx:for="{{row}}"
+              wx:for-item="cell"
+              wx:for-index="ci"
+              wx:key="ci"
+              class="mini-cell"
+              style="background: {{cell || 'transparent'}};"
+            ></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="board-wrap">
+      <view class="board">
+        <view wx:for="{{cells}}" wx:for-item="row" wx:for-index="ri" wx:key="ri" class="row">
+          <view
+            wx:for="{{row}}"
+            wx:for-item="cell"
+            wx:for-index="ci"
+            wx:key="ci"
+            class="cell {{cell ? 'filled' : ''}}"
+            style="background: {{cell || '#1e293b'}};"
+          ></view>
+        </view>
+      </view>
+
+      <view wx:if="{{status !== 'playing'}}" class="overlay">
+        <text class="overlay-title">{{statusText}}</text>
+        <text class="overlay-sub" wx:if="{{status === 'over'}}">得分 {{score}}</text>
+        <button class="overlay-btn" bindtap="onPrimaryAction">{{primaryText}}</button>
+      </view>
+    </view>
+
+    <view class="side">
+      <view class="mini-box">
+        <text class="mini-title">下一个</text>
+        <view class="mini-grid">
+          <view wx:for="{{nextCells}}" wx:for-item="row" wx:for-index="ri" wx:key="ri" class="mini-row">
+            <view
+              wx:for="{{row}}"
+              wx:for-item="cell"
+              wx:for-index="ci"
+              wx:key="ci"
+              class="mini-cell"
+              style="background: {{cell || 'transparent'}};"
+            ></view>
+          </view>
+        </view>
+      </view>
+      <view class="high-box">
+        <text class="mini-title">最高</text>
+        <text class="high-score">{{highScore}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="controls">
+    <view class="ctrl-row">
+      <button class="ctrl hold" bindtap="onHold" disabled="{{status !== 'playing'}}">暂存</button>
+      <button class="ctrl pause" bindtap="onPauseToggle" disabled="{{status === 'ready' || status === 'over'}}">
+        {{status === 'paused' ? '继续' : '暂停'}}
+      </button>
+      <button class="ctrl drop" bindtap="onHardDrop" disabled="{{status !== 'playing'}}">硬降</button>
+    </view>
+    <view class="ctrl-row pad">
+      <button class="ctrl" bindtouchstart="onLeft" bindtouchend="onMoveEnd" bindtouchcancel="onMoveEnd" disabled="{{status !== 'playing'}}">左</button>
+      <button class="ctrl" bindtap="onRotate" disabled="{{status !== 'playing'}}">转</button>
+      <button class="ctrl" bindtouchstart="onRight" bindtouchend="onMoveEnd" bindtouchcancel="onMoveEnd" disabled="{{status !== 'playing'}}">右</button>
+      <button class="ctrl" bindtouchstart="onSoftDropStart" bindtouchend="onSoftDropEnd" bindtouchcancel="onSoftDropEnd" disabled="{{status !== 'playing'}}">下</button>
+    </view>
+  </view>
+</view>
